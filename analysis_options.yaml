@@ -1,0 +1,18 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    avoid_print: warning
+    prefer_const_constructors: info
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_empty_else
+    - camel_case_types
+    - prefer_const_declarations
+    - prefer_final_locals
+    - prefer_single_quotes
+    - sort_child_properties_last
+    - unnecessary_this
+    - use_key_in_widget_constructors
