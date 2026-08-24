@@ -70,7 +70,7 @@ class AlarmScreen extends ConsumerWidget {
       await ref.read(alarmNotificationServiceProvider).requestPermissions();
       await ref.read(alarmsProvider.notifier).add(result);
     } else {
-      await ref.read(alarmsProvider.notifier).update(result);
+      await ref.read(alarmsProvider.notifier).updateAlarm(result);
     }
   }
 }

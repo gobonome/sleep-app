@@ -4,6 +4,14 @@ analyzer:
   errors:
     avoid_print: warning
     prefer_const_constructors: info
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
 
 linter:
   rules:

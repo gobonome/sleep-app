@@ -103,6 +103,8 @@ class AlarmNotificationService {
         _nextInstance(alarm.hour, alarm.minute),
         _details,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
       );
       return;
     }
@@ -115,6 +117,8 @@ class AlarmNotificationService {
         _nextInstanceOfWeekday(alarm.hour, alarm.minute, weekday),
         _details,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
         matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
       );
     }

@@ -29,13 +29,18 @@ class AmbientSound {
 
 const List<AmbientSound> kAmbientSounds = <AmbientSound>[
   AmbientSound(id: 'rain', label: '雨音', fileName: 'rain.mp3', icon: '🌧'),
-  AmbientSound(id: 'waves', label: '波の音', fileName: 'waves.mp3', icon: '🌊'),
   AmbientSound(
-      id: 'white_noise',
-      label: 'ホワイトノイズ',
-      fileName: 'white_noise.mp3',
-      icon: '💨'),
-  AmbientSound(id: 'forest', label: '森の音', fileName: 'forest.mp3', icon: '🌲'),
+      id: 'cat_purr', label: '猫のゴロゴロ', fileName: 'cat_purr.mp3', icon: '🐱'),
+  AmbientSound(
+      id: 'campfire',
+      label: '焚火の音',
+      fileName: 'campfire.mp3',
+      icon: '🔥'),
+  AmbientSound(
+      id: 'singing_bowl',
+      label: 'シンギングボウル',
+      fileName: 'singing_bowl.mp3',
+      icon: '🥣'),
 ];
 
 /// 環境音のループ再生とスリープタイマーを管理する。

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_theme.dart';
 import '../../data/models/sleep_record.dart';
+import 'meridian_data.dart';
 
 /// 子丑の刻 (23:00–03:00) に対する睡眠のカバー率と助言。
 class MeridianSleepInsight {
@@ -25,7 +26,12 @@ class MeridianSleepInsight {
 
   /// 睡眠記録から子丑の刻のカバー率を算出する。
   factory MeridianSleepInsight.fromRecord(SleepRecord record) {
-    final int overlap = _overlapWithIdealWindow(record.bedTime, record.wakeTime);
+    final int overlap = overlapMinutesWithDailyWindow(
+      record.bedTime,
+      record.wakeTime,
+      windowStartHour: AppConstants.idealSleepStartHour,
+      windowMinutes: AppConstants.idealWindowMinutes,
+    );
     final double ratio =
         (overlap / AppConstants.idealWindowMinutes).clamp(0.0, 1.0);
     return MeridianSleepInsight(
@@ -33,41 +39,6 @@ class MeridianSleepInsight {
       coverageRatio: ratio,
       bedTimeHour: record.bedTime.hour,
     );
-  }
-
-  /// 睡眠区間と、日ごとに繰り返す 23:00–03:00 の窓との重なりを分単位で求める。
-  static int _overlapWithIdealWindow(DateTime bedTime, DateTime wakeTime) {
-    if (!wakeTime.isAfter(bedTime)) {
-      return 0;
-    }
-
-    int total = 0;
-    // 就寝日の前日から起床日まで、各日の 23:00 起点の窓を順に検査する。
-    DateTime cursor = DateTime(bedTime.year, bedTime.month, bedTime.day)
-        .subtract(const Duration(days: 1));
-    final DateTime last = DateTime(wakeTime.year, wakeTime.month, wakeTime.day);
-
-    while (!cursor.isAfter(last)) {
-      final DateTime windowStart = DateTime(
-        cursor.year,
-        cursor.month,
-        cursor.day,
-        AppConstants.idealSleepStartHour,
-      );
-      final DateTime windowEnd = windowStart.add(
-        const Duration(minutes: AppConstants.idealWindowMinutes),
-      );
-
-      final DateTime start =
-          bedTime.isAfter(windowStart) ? bedTime : windowStart;
-      final DateTime end = wakeTime.isBefore(windowEnd) ? wakeTime : windowEnd;
-
-      if (end.isAfter(start)) {
-        total += end.difference(start).inMinutes;
-      }
-      cursor = cursor.add(const Duration(days: 1));
-    }
-    return total;
   }
 
   /// カバー率と就寝時刻に応じた日本語の助言。

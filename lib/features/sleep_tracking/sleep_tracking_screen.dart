@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/models/sleep_record.dart';
 import 'providers/sleep_providers.dart';
+import 'sleep_session_actions.dart';
 import 'widgets/sleep_entry_dialog.dart';
 import 'widgets/sleep_record_tile.dart';
 import 'widgets/sleep_session_card.dart';
@@ -33,7 +34,7 @@ class SleepTrackingScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: 24),
           children: <Widget>[
             SleepSessionCard(
-              onStopRequested: () => _stopAndSave(context, ref),
+              onStopRequested: () => stopSleepSessionAndSave(context, ref),
             ),
             const _SnoreDetectionToggle(),
             const Padding(
@@ -74,22 +75,6 @@ class SleepTrackingScreen extends ConsumerWidget {
         ),
       ),
     );
-  }
-
-  Future<void> _stopAndSave(BuildContext context, WidgetRef ref) async {
-    final SleepQualityResult? result = await showSleepQualityDialog(context);
-    if (result == null) {
-      return;
-    }
-    await ref.read(sleepSessionProvider.notifier).stopAndSave(
-          quality: result.quality,
-          notes: result.notes,
-        );
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('睡眠を記録しました。')),
-      );
-    }
   }
 
   Future<void> _addManually(BuildContext context, WidgetRef ref) async {

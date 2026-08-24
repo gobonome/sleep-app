@@ -58,7 +58,7 @@ class AppTheme {
           letterSpacing: 1.2,
         ),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: isDark ? AppPalette.indigoSurface : Colors.white,
         elevation: isDark ? 0 : 1,
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),

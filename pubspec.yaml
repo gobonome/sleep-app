@@ -38,7 +38,7 @@ dependencies:
   timezone: ^0.9.4
 
   # 日付・時刻フォーマット (ja ロケール)
-  intl: ^0.19.0
+  intl: ^0.20.3
 
   # 簡易設定の保存
   shared_preferences: ^2.2.3
@@ -49,6 +49,13 @@ dev_dependencies:
   flutter_lints: ^4.0.0
   # `flutter test` で sqflite を使うウィジェットテストを書く場合に必要
   sqflite_common_ffi: ^2.3.3
+
+# record_linux 0.7.2 (resolved via record 5.2.1's `<1.0.0` constraint) predates a
+# breaking change in record_platform_interface (added `startStream`, changed
+# `hasPermission` signature). Pin record_linux to a version that implements the
+# current interface while staying on the 1.x line record 5.2.1 expects.
+dependency_overrides:
+  record_linux: ^1.3.1
 
 flutter:
   uses-material-design: true

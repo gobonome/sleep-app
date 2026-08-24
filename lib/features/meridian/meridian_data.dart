@@ -121,3 +121,39 @@ MeridianPeriod currentMeridianPeriod() => meridianPeriodAt(DateTime.now());
 List<MeridianPeriod> get idealSleepPeriods => kMeridianPeriods
     .where((MeridianPeriod period) => period.isIdealSleepWindow)
     .toList();
+
+/// 就寝〜起床の区間と、日ごとに繰り返す時間帯の窓 (例: 23:00〜開始の240分間) との
+/// 重なりを分単位で求める。子丑カバー率・十二支それぞれのカバー率の両方から使う
+/// 共通ロジック。
+int overlapMinutesWithDailyWindow(
+  DateTime bedTime,
+  DateTime wakeTime, {
+  required int windowStartHour,
+  required int windowMinutes,
+}) {
+  if (!wakeTime.isAfter(bedTime)) {
+    return 0;
+  }
+
+  int total = 0;
+  // 就寝日の前日から起床日まで、各日の windowStartHour 起点の窓を順に検査する。
+  DateTime cursor = DateTime(bedTime.year, bedTime.month, bedTime.day)
+      .subtract(const Duration(days: 1));
+  final DateTime last = DateTime(wakeTime.year, wakeTime.month, wakeTime.day);
+
+  while (!cursor.isAfter(last)) {
+    final DateTime windowStart =
+        DateTime(cursor.year, cursor.month, cursor.day, windowStartHour);
+    final DateTime windowEnd =
+        windowStart.add(Duration(minutes: windowMinutes));
+
+    final DateTime start = bedTime.isAfter(windowStart) ? bedTime : windowStart;
+    final DateTime end = wakeTime.isBefore(windowEnd) ? wakeTime : windowEnd;
+
+    if (end.isAfter(start)) {
+      total += end.difference(start).inMinutes;
+    }
+    cursor = cursor.add(const Duration(days: 1));
+  }
+  return total;
+}

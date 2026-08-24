@@ -141,9 +141,9 @@ flutter pub get
 ロイヤリティフリーの mp3 をご自身で用意し、以下の名前で配置してください:
 
 - `assets/sounds/rain.mp3` — 雨音
-- `assets/sounds/waves.mp3` — 波の音
-- `assets/sounds/white_noise.mp3` — ホワイトノイズ
-- `assets/sounds/forest.mp3` — 森の音
+- `assets/sounds/cat_purr.mp3` — 猫のゴロゴロ
+- `assets/sounds/campfire.mp3` — 焚火の音
+- `assets/sounds/singing_bowl.mp3` — シンギングボウル
 
 詳細は [`assets/sounds/README.md`](assets/sounds/README.md) を参照してください。
 ファイルが無くてもアプリは起動しますが、該当サウンドの再生時にエラーが表示されます。

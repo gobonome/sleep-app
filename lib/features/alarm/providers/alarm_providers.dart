@@ -37,7 +37,7 @@ class AlarmsNotifier extends AsyncNotifier<List<AlarmSetting>> {
     await refresh();
   }
 
-  Future<void> update(AlarmSetting alarm) async {
+  Future<void> updateAlarm(AlarmSetting alarm) async {
     await ref.read(alarmRepositoryProvider).update(alarm);
     final AlarmNotificationService service =
         ref.read(alarmNotificationServiceProvider);
@@ -50,7 +50,7 @@ class AlarmsNotifier extends AsyncNotifier<List<AlarmSetting>> {
   }
 
   Future<void> toggle(AlarmSetting alarm, bool enabled) =>
-      update(alarm.copyWith(enabled: enabled));
+      updateAlarm(alarm.copyWith(enabled: enabled));
 
   Future<void> remove(AlarmSetting alarm) async {
     if (alarm.id == null) {

@@ -9,9 +9,9 @@
 | ファイル名 | アプリ内の表示名 | 内容の目安 |
 |---|---|---|
 | `rain.mp3` | 雨音 | 静かな雨・雨だれ |
-| `waves.mp3` | 波の音 | 波打ち際・海辺 |
-| `white_noise.mp3` | ホワイトノイズ | 定常的なノイズ・扇風機音 |
-| `forest.mp3` | 森の音 | 木々のざわめき・小鳥・小川 |
+| `cat_purr.mp3` | 猫のゴロゴロ | 猫の喉鳴らし (ゴロゴロ音) |
+| `campfire.mp3` | 焚火の音 | 薪が燃える・パチパチという音 |
+| `singing_bowl.mp3` | シンギングボウル | チベット式シンギングボウルの余韻 |
 
 ファイル名はコード内 (`lib/features/sounds/services/sound_player_service.dart` の
 `kAmbientSounds`) と対応しています。別の名前を使いたい場合は、そちらの

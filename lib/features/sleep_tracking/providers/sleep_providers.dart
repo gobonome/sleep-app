@@ -40,7 +40,7 @@ class SleepRecordsNotifier extends AsyncNotifier<List<SleepRecord>> {
     return id;
   }
 
-  Future<void> update(SleepRecord record) async {
+  Future<void> updateRecord(SleepRecord record) async {
     await ref.read(sleepRepositoryProvider).update(record);
     await refresh();
   }

@@ -2,20 +2,28 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../data/models/meridian_period.dart';
+import '../../data/models/sleep_record.dart';
+import '../sleep_tracking/providers/sleep_providers.dart';
+import '../sleep_tracking/sleep_session_actions.dart';
+import '../sleep_tracking/widgets/sleep_session_card.dart';
 import 'meridian_data.dart';
+import 'meridian_sleep_insight_widget.dart';
 
 /// 十二支の刻を円形に描き、現在の刻を強調表示する画面。
-class MeridianClockScreen extends StatefulWidget {
+/// 就寝の記録もこの画面から行える。
+class MeridianClockScreen extends ConsumerStatefulWidget {
   const MeridianClockScreen({super.key});
 
   @override
-  State<MeridianClockScreen> createState() => _MeridianClockScreenState();
+  ConsumerState<MeridianClockScreen> createState() =>
+      _MeridianClockScreenState();
 }
 
-class _MeridianClockScreenState extends State<MeridianClockScreen> {
+class _MeridianClockScreenState extends ConsumerState<MeridianClockScreen> {
   late DateTime _now;
   Timer? _timer;
 
@@ -41,12 +49,30 @@ class _MeridianClockScreenState extends State<MeridianClockScreen> {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final MeridianPeriod current = meridianPeriodAt(_now);
+    final List<SleepRecord> records =
+        ref.watch(sleepRecordsProvider).valueOrNull ?? const <SleepRecord>[];
+    final SleepRecord? latest = records.isEmpty ? null : records.first;
 
     return Scaffold(
       appBar: AppBar(title: const Text('子午流注')),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: <Widget>[
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 8, 16, 0),
+            child: _MeridianIntroCard(),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+            child: SleepSessionCard(
+              onStopRequested: () => stopSleepSessionAndSave(context, ref),
+            ),
+          ),
+          if (latest != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: MeridianSleepInsightWidget(record: latest),
+            ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
             child: AspectRatio(
@@ -114,6 +140,39 @@ class _MeridianClockScreenState extends State<MeridianClockScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// 子午流注という概念そのものを知らない利用者向けの簡単な説明。
+class _MeridianIntroCard extends StatelessWidget {
+  const _MeridianIntroCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Icon(Icons.info_outline,
+                size: 20, color: theme.colorScheme.primary),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                '子午流注（しごるちゅう）とは、中医学で一日を十二支の刻（各2時間）に分け、'
+                'それぞれの時間帯に特定の臓腑・経絡が活発になるとする考え方です。'
+                '中でも子・丑の刻（23:00〜03:00）は肝・胆の修復にとって重要な'
+                '深い眠りの時間帯とされています。',
+                style: theme.textTheme.bodySmall?.copyWith(height: 1.6),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

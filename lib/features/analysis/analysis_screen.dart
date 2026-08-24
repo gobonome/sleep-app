@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../data/models/sleep_record.dart';
+import '../meridian/meridian_branch_stats.dart';
 import '../sleep_tracking/providers/sleep_providers.dart';
+import 'widgets/meridian_branch_rates.dart';
 import 'widgets/sleep_duration_chart.dart';
 import 'widgets/sleep_stats_summary.dart';
 
@@ -64,6 +66,8 @@ class AnalysisScreen extends ConsumerWidget {
               }
 
               final SleepStats stats = SleepStats.from(list);
+              final MeridianBranchStats branchStats =
+                  MeridianBranchStats.from(list);
               return Column(
                 children: <Widget>[
                   Card(
@@ -85,6 +89,7 @@ class AnalysisScreen extends ConsumerWidget {
                     ),
                   ),
                   SleepStatsSummary(stats: stats),
+                  MeridianBranchRates(stats: branchStats),
                 ],
               );
             },
